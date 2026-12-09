@@ -74,6 +74,38 @@
   object-position: center;
 }
 
+.image-original {
+  filter: saturate(1);
+}
+
+.image-muted {
+  filter: grayscale(0.8);
+}
+
+.image-vivid {
+  filter: saturate(3);
+}
+
+.image-shifted {
+  filter: hue-rotate(35deg);
+}
+
+.image-inverted {
+  filter: invert(0.8);
+}
+
+.image-aged {
+  filter: sepia(0.9);
+}
+
+.image-soft {
+  filter: blur(2px);
+}
+
+.image-dreamy {
+  filter: hue-rotate(100deg) saturate(0.6) brightness(1.15);
+}
+
 .card__label {
   position: absolute;
   inset-block-start: 25px;
