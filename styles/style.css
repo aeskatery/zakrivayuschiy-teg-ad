@@ -18,7 +18,9 @@
   margin-inline: auto;
 }
 
-.header {
+.header,
+.card,
+.button {
   border: 2px solid var(--ink, #000);
   background-color: var(--paper, #fff);
 }
@@ -44,3 +46,130 @@
   font-weight: 400;
 }
 
+.cards {
+  display: grid;
+  gap: 50px;
+}
+
+.card__title {
+  padding: 4px 10px;
+  font-size: inherit;
+  font-variation-settings: "wght" var(--heading-weight, 700);
+  line-height: 1.22;
+}
+
+.card__media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-block: 2px solid var(--ink, #000);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: 0.5;
+  font: 14px/1 var(--accent-font, monospace);
+  mix-blend-mode: hard-light;
+  text-shadow: 1px 0 var(--label-stroke), -1px 0 var(--label-stroke),
+    0 1px var(--label-stroke), 0 -1px var(--label-stroke);
+}
+
+@supports ((text-stroke: 1px white) or (-webkit-text-stroke: 1px white)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke);
+    text-stroke: 1px var(--label-stroke);
+    paint-order: stroke fill;
+    text-shadow: none;
+  }
+}
+
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+}
+
+.button,
+.card__icon-button {
+  cursor: pointer;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  font: 14px/1 var(--accent-font, monospace);
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button__text,
+.save-button__icon {
+  position: relative;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+.button:focus,
+.card__icon-button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px var(--ink);
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+  min-block-size: 38px;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid transparent;
+  background: transparent;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink);
+}
+
+.like-icon {
+  display: block;
+  inline-size: 39px;
+  block-size: 34px;
+}
