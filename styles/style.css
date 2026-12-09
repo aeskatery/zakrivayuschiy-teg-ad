@@ -258,3 +258,23 @@
   min-block-size: 38px;
   text-transform: uppercase;
 }
+
+@media (width <= 375px) {
+  .card__label {
+    inset-inline-end: 13px;
+  }
+
+  .save-button {
+    flex-direction: column;
+  }
+
+  .save-button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    max-inline-size: 341px;
+    padding-inline: clamp(20px, 10vw, 40px);
+  }
+}
